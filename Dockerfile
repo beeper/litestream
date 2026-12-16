@@ -1,4 +1,4 @@
-FROM golang:1.21.3 as builder
+FROM golang:1.27.5 as builder
 
 WORKDIR /src/litestream
 COPY . .
@@ -12,12 +12,12 @@ RUN --mount=type=cache,target=/root/.cache/go-build \
 # to make copy a single layer later
 COPY etc/sqlite3 etc/aws-k8s-sa-provider /usr/local/bin/
 
-FROM alpine:3.17.2
+FROM alpine:3.24
 ENV AWS_SDK_LOAD_CONFIG=1 \
     AWS_CONFIG_FILE=/etc/aws-config
 
 # for debugging and cleanup
-RUN apk add --no-cache sqlite curl aws-cli && \
+RUN apk upgrade --no-cache && apk add --no-cache sqlite curl aws-cli && \
     mkdir /root/.aws
 
 COPY etc/aws-config /etc/
